@@ -13,7 +13,7 @@ importers:
         version: 10.78.0(@opentelemetry/core@2.12.1(@opentelemetry/api@1.9.1))(supports-color@10.2.2)
       '@stellar/mpp':
         specifier: ^0.4.0
-        version: 0.4.0(@stellar/stellar-sdk@14.6.1(debug@4.4.3(supports-color@10.2.2)))(mppx@0.9.3)
+        version: 0.4.0(@stellar/stellar-sdk@14.6.1(debug@4.4.3(supports-color@10.2.2)))(mppx@0.22.1)
       '@stellar/stellar-sdk':
         specifier: ^14.6.1
         version: 14.6.1(debug@4.4.3(supports-color@10.2.2))
@@ -28,7 +28,7 @@ importers:
         version: 2.32.0
       '@x402/express':
         specifier: ^2.32.0
-        version: 2.32.0(express@5.2.1(supports-color@10.2.2))(mppx@0.9.3)(typescript@5.8.3)
+        version: 2.32.0(express@5.2.1(supports-color@10.2.2))(mppx@0.22.1)(typescript@5.8.3)
       '@x402/fetch':
         specifier: ^2.32.0
         version: 2.32.0
@@ -63,8 +63,8 @@ importers:
         specifier: ^5.0.8
         version: 5.0.8(jspdf@4.2.1)
       mppx:
-        specifier: ~0.9.1
-        version: 0.9.3(@x402/core@2.32.0)(@x402/express@2.32.0)(express@5.2.1(supports-color@10.2.2))(next@16.2.9(@babel/core@7.29.0(supports-color@10.2.2))(@opentelemetry/api@1.9.1)(react-dom@19.2.5(react@19.2.5))(react@19.2.5))(typescript@5.8.3)(viem@2.58.8)(zod@4.3.6)
+        specifier: ~0.22.1
+        version: 0.22.1(@x402/core@2.32.0)(@x402/express@2.32.0)(express@5.2.1(supports-color@10.2.2))(next@16.2.9(@babel/core@7.29.0(supports-color@10.2.2))(@opentelemetry/api@1.9.1)(react-dom@19.2.5(react@19.2.5))(react@19.2.5))(typescript@5.8.3)(viem@2.58.8)(zod@4.3.6)
       next:
         specifier: ^16.2.9
         version: 16.2.9(@babel/core@7.29.0(supports-color@10.2.2))(@opentelemetry/api@1.9.1)(react-dom@19.2.5(react@19.2.5))(react@19.2.5)
@@ -100,7 +100,7 @@ importers:
         version: 4.23.15
       viem:
         specifier: ^2.57.7
-        version: 2.58.8(mppx@0.9.3)(typescript@5.8.3)(zod@4.3.6)
+        version: 2.58.8(mppx@0.22.1)(typescript@5.8.3)(zod@4.3.6)
       zod:
         specifier: ^4.0.0
         version: 4.3.6
@@ -1230,10 +1230,6 @@ packages:
     resolution: {integrity: sha512-IX6gi62yWQ+6Oz56LsVEEeSViSOWJL3BkttftwVmVsu+62nLTWNVsCmTWEzwgNLT/q5HGP25OnlU+hhy2E4wwA==}
     engines: {node: '>=22.12.0'}
     hasBin: true
-
-  '@stripe/stripe-js@9.13.0':
-    resolution: {integrity: sha512-/0c72BUgzzVkVTlsw5uBn8x3waTdVJ/PZGfQ6jY1eu6K7olUPf4d9lgDPA9/0sIdsR8j7o3QIG8fOCO6ItcL7A==}
-    engines: {node: '>=12.16'}
 
   '@swc/helpers@0.5.15':
     resolution: {integrity: sha512-JQ5TuMi45Owi4/BIMAJBoSQoOJu12oOk/gADqlcUL9JEdHB8vyjUSsxqeNXnmXHjYKMi2WcYtezGEEhqUI/E2g==}
@@ -2454,25 +2450,31 @@ packages:
   module-details-from-path@1.0.4:
     resolution: {integrity: sha512-EGWKgxALGMgzvxYF1UyGTy0HXX/2vHLkw6+NvDKW2jypWbHpjQuj4UMcqQWXHERJhVGKikolT06G3bcKe4fi7w==}
 
-  mppx@0.9.3:
-    resolution: {integrity: sha512-hrmPRP4c7KecQXwBBZSCfP0BU7kfmcZ6sNRmJC9QkK2gDYzkGV1Y/ZQvCMTCcBj7JaHgs8cS58oNhlrWN7vMgQ==}
+  mppx@0.22.1:
+    resolution: {integrity: sha512-sn1d2VaVChNrYsgovSty3F8MAofD+TdB5nvMKuobNbMaTIPqOr1QLKQQAf0qAR2xmSS2sprTqMG1rBuEJdyhlA==}
     hasBin: true
     peerDependencies:
       '@modelcontextprotocol/sdk': '>=1.25.0'
+      '@stripe/agent-identity': '>=0.3.0'
       '@x402/core': '>=2.22.0'
+      '@x402/evm': '>=2.22.0'
       '@x402/express': '>=2.22.0'
       '@x402/hono': '>=2.22.0'
       '@x402/mcp': '>=2.22.0'
       '@x402/next': '>=2.22.0'
-      elysia: '>=1'
+      elysia: '>=1.2.0'
       express: '>=5'
       hono: '>=4.12.25'
       next: '>=16.2.6'
-      viem: '>=2.54.0'
+      viem: '>=2.57.19'
     peerDependenciesMeta:
       '@modelcontextprotocol/sdk':
         optional: true
+      '@stripe/agent-identity':
+        optional: true
       '@x402/core':
+        optional: true
+      '@x402/evm':
         optional: true
       '@x402/express':
         optional: true
@@ -2570,8 +2572,8 @@ packages:
       zod:
         optional: true
 
-  ox@0.14.33:
-    resolution: {integrity: sha512-rooA/4o7bBof4Ge2VH/eovfNPb/AEEYyrNj03wggc55g5HZD8Pjs/OeWhttgjic3dDcqn0r29bDuvQEdTiUemQ==}
+  ox@0.14.65:
+    resolution: {integrity: sha512-K7oj+jvEP4Gf78ZOYuWAWzKEX/g5z7p6ukj84gdbFnezmFSt6SpprEp9tH5tymXsywSqRdeqk+8JL4+9o0Schw==}
     peerDependencies:
       typescript: '>=5.4.0'
     peerDependenciesMeta:
@@ -2959,8 +2961,8 @@ packages:
   strip-literal@3.1.0:
     resolution: {integrity: sha512-8r3mkIM/2+PpjHoOtiAW8Rg3jJLHaV7xPwG+YRGrv6FP0wwk/toTpATxWYOW0BKdWwl82VT2tFYi5DlROa0Mxg==}
 
-  structured-headers@2.0.3:
-    resolution: {integrity: sha512-4g5yxhlDMClRwCcfKfLeS7Z8yAVdOWGDADwm80Poh1iReU2KVKLGBlqwpHWJ2qovq0+ZIf1atAEO1eua2o9Rgg==}
+  structured-headers@2.1.0:
+    resolution: {integrity: sha512-ClzykN+XQVaSW5UfpOdEWfDplZ1Th7mISdaFvaC2+GjLTeBhGMJw83D/Rw9jPkHOml4oYd3EXaZhbz3gnE5nBQ==}
     engines: {node: '>=18', npm: '>=6'}
 
   styled-jsx@5.1.6:
@@ -4033,7 +4035,7 @@ snapshots:
     dependencies:
       '@signinwithethereum/siwe-parser': 4.2.0
     optionalDependencies:
-      viem: 2.58.8(mppx@0.9.3)(typescript@5.8.3)(zod@4.3.6)
+      viem: 2.58.8(mppx@0.22.1)(typescript@5.8.3)(zod@4.3.6)
     transitivePeerDependencies:
       - zod
 
@@ -4041,10 +4043,10 @@ snapshots:
 
   '@stellar/js-xdr@5.0.0': {}
 
-  '@stellar/mpp@0.4.0(@stellar/stellar-sdk@14.6.1(debug@4.4.3(supports-color@10.2.2)))(mppx@0.9.3)':
+  '@stellar/mpp@0.4.0(@stellar/stellar-sdk@14.6.1(debug@4.4.3(supports-color@10.2.2)))(mppx@0.22.1)':
     dependencies:
       '@stellar/stellar-sdk': 14.6.1(debug@4.4.3(supports-color@10.2.2))
-      mppx: 0.9.3(@x402/core@2.32.0)(@x402/express@2.32.0)(express@5.2.1(supports-color@10.2.2))(next@16.2.9(@babel/core@7.29.0(supports-color@10.2.2))(@opentelemetry/api@1.9.1)(react-dom@19.2.5(react@19.2.5))(react@19.2.5))(typescript@5.8.3)(viem@2.58.8)(zod@4.3.6)
+      mppx: 0.22.1(@x402/core@2.32.0)(@x402/express@2.32.0)(express@5.2.1(supports-color@10.2.2))(next@16.2.9(@babel/core@7.29.0(supports-color@10.2.2))(@opentelemetry/api@1.9.1)(react-dom@19.2.5(react@19.2.5))(react@19.2.5))(typescript@5.8.3)(viem@2.58.8)(zod@4.3.6)
       zod: 4.3.6
 
   '@stellar/stellar-base@14.1.0':
@@ -4087,8 +4089,6 @@ snapshots:
     transitivePeerDependencies:
       - debug
       - supports-color
-
-  '@stripe/stripe-js@9.13.0': {}
 
   '@swc/helpers@0.5.15':
     dependencies:
@@ -4386,10 +4386,10 @@ snapshots:
     dependencies:
       zod: 4.6.7
 
-  '@x402/express@2.32.0(express@5.2.1(supports-color@10.2.2))(mppx@0.9.3)(typescript@5.8.3)':
+  '@x402/express@2.32.0(express@5.2.1(supports-color@10.2.2))(mppx@0.22.1)(typescript@5.8.3)':
     dependencies:
       '@x402/core': 2.32.0
-      '@x402/extensions': 2.32.0(mppx@0.9.3)(typescript@5.8.3)
+      '@x402/extensions': 2.32.0(mppx@0.22.1)(typescript@5.8.3)
       express: 5.2.1(supports-color@10.2.2)
     transitivePeerDependencies:
       - bufferutil
@@ -4398,7 +4398,7 @@ snapshots:
       - typescript
       - utf-8-validate
 
-  '@x402/extensions@2.32.0(mppx@0.9.3)(typescript@5.8.3)':
+  '@x402/extensions@2.32.0(mppx@0.22.1)(typescript@5.8.3)':
     dependencies:
       '@noble/curves': 1.9.7
       '@scure/base': 1.2.6
@@ -4407,7 +4407,7 @@ snapshots:
       ajv: 8.18.0
       jose: 5.10.0
       tweetnacl: 1.0.3
-      viem: 2.58.8(mppx@0.9.3)(typescript@5.8.3)(zod@4.6.7)
+      viem: 2.58.8(mppx@0.22.1)(typescript@5.8.3)(zod@4.6.7)
       zod: 4.6.7
     transitivePeerDependencies:
       - bufferutil
@@ -5389,17 +5389,15 @@ snapshots:
 
   module-details-from-path@1.0.4: {}
 
-  mppx@0.9.3(@x402/core@2.32.0)(@x402/express@2.32.0)(express@5.2.1(supports-color@10.2.2))(next@16.2.9(@babel/core@7.29.0(supports-color@10.2.2))(@opentelemetry/api@1.9.1)(react-dom@19.2.5(react@19.2.5))(react@19.2.5))(typescript@5.8.3)(viem@2.58.8)(zod@4.3.6):
+  mppx@0.22.1(@x402/core@2.32.0)(@x402/express@2.32.0)(express@5.2.1(supports-color@10.2.2))(next@16.2.9(@babel/core@7.29.0(supports-color@10.2.2))(@opentelemetry/api@1.9.1)(react-dom@19.2.5(react@19.2.5))(react@19.2.5))(typescript@5.8.3)(viem@2.58.8)(zod@4.3.6):
     dependencies:
-      '@stripe/stripe-js': 9.13.0
-      eventsource-parser: 3.1.1
-      ox: 0.14.33(typescript@5.8.3)(zod@4.6.7)
-      structured-headers: 2.0.3
-      viem: 2.58.8(mppx@0.9.3)(typescript@5.8.3)(zod@4.3.6)
+      ox: 0.14.65(typescript@5.8.3)(zod@4.6.7)
+      structured-headers: 2.1.0
+      viem: 2.58.8(mppx@0.22.1)(typescript@5.8.3)(zod@4.3.6)
       zod: 4.6.7
     optionalDependencies:
       '@x402/core': 2.32.0
-      '@x402/express': 2.32.0(express@5.2.1(supports-color@10.2.2))(mppx@0.9.3)(typescript@5.8.3)
+      '@x402/express': 2.32.0(express@5.2.1(supports-color@10.2.2))(mppx@0.22.1)(typescript@5.8.3)
       express: 5.2.1(supports-color@10.2.2)
       next: 16.2.9(@babel/core@7.29.0(supports-color@10.2.2))(@opentelemetry/api@1.9.1)(react-dom@19.2.5(react@19.2.5))(react@19.2.5)
     transitivePeerDependencies:
@@ -5464,7 +5462,7 @@ snapshots:
       ws: 8.21.0
       zod: 4.3.6
 
-  ox@0.14.33(typescript@5.8.3)(zod@4.6.7):
+  ox@0.14.65(typescript@5.8.3)(zod@4.6.7):
     dependencies:
       '@adraffy/ens-normalize': 1.11.1
       '@noble/ciphers': 1.3.0
@@ -5954,7 +5952,7 @@ snapshots:
     dependencies:
       js-tokens: 9.0.1
 
-  structured-headers@2.0.3: {}
+  structured-headers@2.1.0: {}
 
   styled-jsx@5.1.6(@babel/core@7.29.0(supports-color@10.2.2))(react@19.2.5):
     dependencies:
@@ -6107,7 +6105,7 @@ snapshots:
 
   vary@1.1.2: {}
 
-  viem@2.58.8(mppx@0.9.3)(typescript@5.8.3)(zod@4.3.6):
+  viem@2.58.8(mppx@0.22.1)(typescript@5.8.3)(zod@4.3.6):
     dependencies:
       '@noble/curves': 1.9.1
       '@noble/hashes': 1.8.0
@@ -6118,14 +6116,14 @@ snapshots:
       ox: 0.14.67(typescript@5.8.3)(zod@4.3.6)
       ws: 8.21.0
     optionalDependencies:
-      mppx: 0.9.3(@x402/core@2.32.0)(@x402/express@2.32.0)(express@5.2.1(supports-color@10.2.2))(next@16.2.9(@babel/core@7.29.0(supports-color@10.2.2))(@opentelemetry/api@1.9.1)(react-dom@19.2.5(react@19.2.5))(react@19.2.5))(typescript@5.8.3)(viem@2.58.8)(zod@4.3.6)
+      mppx: 0.22.1(@x402/core@2.32.0)(@x402/express@2.32.0)(express@5.2.1(supports-color@10.2.2))(next@16.2.9(@babel/core@7.29.0(supports-color@10.2.2))(@opentelemetry/api@1.9.1)(react-dom@19.2.5(react@19.2.5))(react@19.2.5))(typescript@5.8.3)(viem@2.58.8)(zod@4.3.6)
       typescript: 5.8.3
     transitivePeerDependencies:
       - bufferutil
       - utf-8-validate
       - zod
 
-  viem@2.58.8(mppx@0.9.3)(typescript@5.8.3)(zod@4.6.7):
+  viem@2.58.8(mppx@0.22.1)(typescript@5.8.3)(zod@4.6.7):
     dependencies:
       '@noble/curves': 1.9.1
       '@noble/hashes': 1.8.0
@@ -6136,7 +6134,7 @@ snapshots:
       ox: 0.14.67(typescript@5.8.3)(zod@4.6.7)
       ws: 8.21.0
     optionalDependencies:
-      mppx: 0.9.3(@x402/core@2.32.0)(@x402/express@2.32.0)(express@5.2.1(supports-color@10.2.2))(next@16.2.9(@babel/core@7.29.0(supports-color@10.2.2))(@opentelemetry/api@1.9.1)(react-dom@19.2.5(react@19.2.5))(react@19.2.5))(typescript@5.8.3)(viem@2.58.8)(zod@4.3.6)
+      mppx: 0.22.1(@x402/core@2.32.0)(@x402/express@2.32.0)(express@5.2.1(supports-color@10.2.2))(next@16.2.9(@babel/core@7.29.0(supports-color@10.2.2))(@opentelemetry/api@1.9.1)(react-dom@19.2.5(react@19.2.5))(react@19.2.5))(typescript@5.8.3)(viem@2.58.8)(zod@4.3.6)
       typescript: 5.8.3
     transitivePeerDependencies:
       - bufferutil
